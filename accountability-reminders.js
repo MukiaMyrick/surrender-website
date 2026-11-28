@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const STORAGE='surrender-accountability-partner-v1';
+const STORAGE='surrender-accountability-reminder-settings-v1';
 let installEvent=null;
 let data={};
 try{data=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch(e){}
