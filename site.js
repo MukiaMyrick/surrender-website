@@ -85,18 +85,33 @@ document.querySelectorAll('[data-worship-player]').forEach((panel)=>{
    Actual devotional HTML pages are published separately by GitHub Actions.
    Never rely on hiding links to protect unreleased page content. */
 (function(){
+  // Days 1–4 have approved pages in the scheduled release workflow.
+  // Days 5–13 are calendar placeholders until the user's original EmailOctopus
+  // content is recovered and approved. Do not announce them as published.
   const days=[
-    {t:'The Power of Surrender',scripture:'Proverbs 3:5–6',desc:'Place your trust in God, even when you cannot see how everything will unfold.',cls:'sunset'},
-    {t:'Letting Go of What You Cannot Control',scripture:'1 Peter 5:7',desc:"Release worry and allow God's peace to guide your next step.",cls:'warm'},
-    {t:'Becoming Who God Created You to Be',scripture:'2 Corinthians 5:17',desc:'Embrace renewal and the identity you are growing into.',cls:'garden'},
-    {t:'Walking in Purpose',scripture:'Ephesians 2:10',desc:'Take the next faithful step toward meaningful impact.',cls:'walk'}
+    {t:'The Power of Surrender',scripture:'Proverbs 3:5–6',desc:'Place your trust in God, even when you cannot see how everything will unfold.',cls:'sunset',approved:true},
+    {t:'Letting Go of What You Cannot Control',scripture:'1 Peter 5:7',desc:"Release worry and allow God's peace to guide your next step.",cls:'warm',approved:true},
+    {t:'Becoming Who God Created You to Be',scripture:'2 Corinthians 5:17',desc:'Embrace renewal and the identity you are growing into.',cls:'garden',approved:true},
+    {t:'Walking in Purpose',scripture:'Ephesians 2:10',desc:'Take the next faithful step toward meaningful impact.',cls:'walk',approved:true},
+    {t:'Faith in the Waiting',scripture:'Isaiah 40:31',desc:'Devotional is being prepared from the original email.',cls:'warm',approved:false},
+    {t:"Trusting God When It Doesn't Make Sense",scripture:'',desc:'Awaiting original email content.',cls:'garden',approved:false},
+    {t:'Renewing Your Mind',scripture:'',desc:'Awaiting original email content.',cls:'sunset',approved:false},
+    {t:'Healing From What Hurt You',scripture:'',desc:'Awaiting original email content.',cls:'warm',approved:false},
+    {t:'The Freedom of Forgiveness',scripture:'',desc:'Awaiting original email content.',cls:'garden',approved:false},
+    {t:'Breaking Unhealthy Cycles',scripture:'',desc:'Awaiting original email content.',cls:'walk',approved:false},
+    {t:'Releasing the Spirit of Fear',scripture:'',desc:'Awaiting original email content.',cls:'sunset',approved:false},
+    {t:'Learning to Trust Again',scripture:'',desc:'Awaiting original email content.',cls:'warm',approved:false},
+    {t:'Guarding Your Heart Without Hardening It',scripture:'',desc:'Awaiting original email content.',cls:'garden',approved:false}
   ];
   const format=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
   const parts=Object.fromEntries(format.formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
   const start=Date.UTC(2027,0,1);
   const today=Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day));
   const offset=Math.floor((today-start)/86400000);
-  const released=Math.max(0,Math.min(days.length,offset+(Number(parts.hour)>=7?1:0)));
+  const due=Math.max(0,Math.min(days.length,offset+(Number(parts.hour)>=7?1:0)));
+  const published=days.map((d,i)=>Boolean(d.approved&&i<due));
+  const current=[...published].lastIndexOf(true);
+  const released=current+1;
   const write=(q,v)=>document.querySelectorAll(q).forEach(el=>el.textContent=v);
   if(!released){
     write('[data-todays-day]','Devotional launch · January 1, 2027');
@@ -109,7 +124,7 @@ document.querySelectorAll('[data-worship-player]').forEach((panel)=>{
     const worship=document.querySelector('.worship-section');
     if(worship)worship.hidden=true;
   }else{
-    const n=released-1,d=days[n];
+    const n=current,d=days[n];
     write('[data-todays-day]','Featured devotional · Day '+(n+1));
     write('[data-todays-title]',d.t);
     write('[data-todays-scripture]',d.scripture);
@@ -117,19 +132,19 @@ document.querySelectorAll('[data-worship-player]').forEach((panel)=>{
     write('[data-todays-art-title]',d.t);
     document.querySelectorAll('[data-todays-art]').forEach(el=>{el.classList.remove('sunset','warm','garden','walk');el.classList.add(d.cls)});
     document.querySelectorAll('[data-todays-link]').forEach(el=>{el.hidden=false;el.href='devotional-'+(n+1)+'.html'});
-    write('[data-todays-note]','Released devotionals remain available. New days unlock at 7:00 AM Eastern.');
+    write('[data-todays-note]','Published devotionals remain available. Later days stay locked until their approved content is released.');
   }
   const library=document.getElementById('devotional-release-library');
   if(library){
     library.replaceChildren();
     days.forEach((d,i)=>{
-      const open=i<released;
+      const open=published[i];
       const card=document.createElement('article');card.className='card';card.style.padding='22px';
       const meta=document.createElement('div');meta.className='meta';
       const date=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'}).format(new Date(Date.UTC(2027,0,1+i)));
-      meta.textContent='DAY '+(i+1)+' · '+(open?'AVAILABLE':'LOCKED UNTIL '+date.toUpperCase()+' · 7 AM ET');
+      meta.textContent='DAY '+(i+1)+' · '+(open?'AVAILABLE':(d.approved?'LOCKED UNTIL '+date.toUpperCase()+' · 7 AM ET':'COMING SOON · PLANNED '+date.toUpperCase()));
       const title=document.createElement('h3');title.textContent=open?d.t:'Day '+(i+1)+' — Coming Soon';
-      const p=document.createElement('p');p.textContent=open?d.desc:'This devotional will be revealed on '+date+' at 7:00 AM Eastern.';
+      const p=document.createElement('p');p.textContent=open?d.desc:(d.approved?'Scheduled for '+date+' at 7:00 AM Eastern.':'Original devotional content is being prepared. Planned date: '+date+' at 7:00 AM Eastern.');
       card.append(meta,title,p);
       if(open){const link=document.createElement('a');link.href='devotional-'+(i+1)+'.html';link.className='text-link';link.textContent='Read devotional →';card.append(link)}
       else{const link=document.createElement('a');link.href='devotional-'+(i+1)+'.html?v=coming-soon-20261128';link.className='text-link';link.textContent='🔒 Coming Soon — View Release Date →';card.append(link)}
