@@ -1,0 +1,31 @@
+{
+  "id": "./accountability-partner.html",
+  "name": "SURRENDER Accountability Partner",
+  "short_name": "Accountability Partner",
+  "description": "Daily SURRENDER commitments, reminders and reflections.",
+  "start_url": "./accountability-partner.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7eb",
+  "theme_color": "#432516",
+  "icons": [
+    {
+      "src": "./accountability-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Daily Check-In",
+      "url": "./accountability-partner.html#daily-check-in",
+      "description": "Open your accountability check-in"
+    },
+    {
+      "name": "My Reminders",
+      "url": "./accountability-partner.html#daily-reminders",
+      "description": "Choose daily reminder times"
+    }
+  ]
+}
