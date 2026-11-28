@@ -57,6 +57,7 @@ def main():
             continue
         print(f"Publishing devotional day {number}")
         full = get_blob(repo, sha, token)
+        full = full.replace('src="site.js"', 'src="site.js?v=journal-worship-20261128"')
         path.write_text(full, encoding="utf-8")
         updated.append(str(path))
     Path("/tmp/surrender-released-files").write_text("\n".join(updated), encoding="utf-8")
