@@ -129,7 +129,7 @@ document.querySelectorAll('[data-worship-player]').forEach((panel)=>{
       const p=document.createElement('p');p.textContent=open?d.desc:'This devotional will be revealed on '+date+' at 7:00 AM Eastern.';
       card.append(meta,title,p);
       if(open){const link=document.createElement('a');link.href='devotional-'+(i+1)+'.html';link.className='text-link';link.textContent='Read devotional →';card.append(link)}
-      else{const lock=document.createElement('p');lock.className='small';lock.textContent='🔒 Not yet available';card.append(lock)}
+      else{const link=document.createElement('a');link.href='devotional-'+(i+1)+'.html?v=coming-soon-20261128';link.className='text-link';link.textContent='🔒 Coming Soon — View Release Date →';card.append(link)}
       library.append(card);
     });
   }
