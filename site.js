@@ -78,26 +78,59 @@ document.querySelectorAll('[data-worship-player]').forEach((panel)=>{
 });
 
 
-/* Featured devotional dates follow Eastern Time, independent of EmailOctopus sends.
-   Day 1 January 1, 2027; Days 2–4 on successive mornings at 7 AM. */
+/* SURRENDER devotional release schedule — display only on/after 7 AM Eastern.
+   Actual devotional HTML pages are published separately by GitHub Actions.
+   Never rely on hiding links to protect unreleased page content. */
 (function(){
-  const days=[{"t":"The Power of Surrender","scripture":"Proverbs 3:5–6","desc":"Place your trust in God, even when you cannot see how everything will unfold.","cls":"sunset"},{"t":"Letting Go of What You Cannot Control","scripture":"1 Peter 5:7","desc":"Release worry and allow God's peace to guide your next step.","cls":"warm"},{"t":"Becoming Who God Created You to Be","scripture":"2 Corinthians 5:17","desc":"Embrace renewal and the identity you are growing into.","cls":"garden"},{"t":"Walking in Purpose","scripture":"Ephesians 2:10","desc":"Take the next faithful step toward meaningful impact.","cls":"walk"}];
-  const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
-  const parts=Object.fromEntries(fmt.formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
-  const easternDate=parts.year+'-'+parts.month+'-'+parts.day;
+  const days=[
+    {t:'The Power of Surrender',scripture:'Proverbs 3:5–6',desc:'Place your trust in God, even when you cannot see how everything will unfold.',cls:'sunset'},
+    {t:'Letting Go of What You Cannot Control',scripture:'1 Peter 5:7',desc:"Release worry and allow God's peace to guide your next step.",cls:'warm'},
+    {t:'Becoming Who God Created You to Be',scripture:'2 Corinthians 5:17',desc:'Embrace renewal and the identity you are growing into.',cls:'garden'},
+    {t:'Walking in Purpose',scripture:'Ephesians 2:10',desc:'Take the next faithful step toward meaningful impact.',cls:'walk'}
+  ];
+  const format=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
+  const parts=Object.fromEntries(format.formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
   const start=Date.UTC(2027,0,1);
   const today=Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day));
-  const daysSince=Math.floor((today-start)/86400000);
-  const current=Math.max(0,Math.min(days.length-1,daysSince-(Number(parts.hour)<7?1:0)));
-  const d=days[current];
+  const offset=Math.floor((today-start)/86400000);
+  const released=Math.max(0,Math.min(days.length,offset+(Number(parts.hour)>=7?1:0)));
   const write=(q,v)=>document.querySelectorAll(q).forEach(el=>el.textContent=v);
-  const prelaunch=daysSince<0||(daysSince===0&&Number(parts.hour)<7);
-  write('[data-todays-day]',prelaunch?'Launch preview · January 1, 2027':'Featured devotional · Day '+(current+1));
-  write('[data-todays-title]',d.t);
-  write('[data-todays-scripture]',d.scripture);
-  write('[data-todays-desc]',d.desc);
-  write('[data-todays-art-title]',d.t);
-  document.querySelectorAll('[data-todays-art]').forEach(el=>{el.classList.remove('sunset','warm','garden','walk');el.classList.add(d.cls)});
-  document.querySelectorAll('[data-todays-link]').forEach(el=>el.href='devotional-'+(current+1)+'.html');
-  write('[data-todays-note]',prelaunch?'Official launch: January 1, 2027 at 7:00 AM Eastern. Explore this preview before launch.':'The featured devotional updates at 7:00 AM Eastern on its scheduled date. Previous devotionals remain in the library.');
+  if(!released){
+    write('[data-todays-day]','Devotional launch · January 1, 2027');
+    write('[data-todays-title]','Your Daily Surrender Begins Soon');
+    write('[data-todays-scripture]','A new Scripture focus each morning');
+    write('[data-todays-desc]','The first devotional opens January 1, 2027 at 7:00 AM Eastern. Future devotionals stay locked until their release.');
+    write('[data-todays-art-title]','Coming January 1');
+    document.querySelectorAll('[data-todays-link]').forEach(link=>{link.hidden=true;link.removeAttribute('href')});
+    write('[data-todays-note]','Day 1 unlocks January 1, 2027 at 7:00 AM Eastern.');
+    const worship=document.querySelector('.worship-section');
+    if(worship)worship.hidden=true;
+  }else{
+    const n=released-1,d=days[n];
+    write('[data-todays-day]','Featured devotional · Day '+(n+1));
+    write('[data-todays-title]',d.t);
+    write('[data-todays-scripture]',d.scripture);
+    write('[data-todays-desc]',d.desc);
+    write('[data-todays-art-title]',d.t);
+    document.querySelectorAll('[data-todays-art]').forEach(el=>{el.classList.remove('sunset','warm','garden','walk');el.classList.add(d.cls)});
+    document.querySelectorAll('[data-todays-link]').forEach(el=>{el.hidden=false;el.href='devotional-'+(n+1)+'.html'});
+    write('[data-todays-note]','Released devotionals remain available. New days unlock at 7:00 AM Eastern.');
+  }
+  const library=document.getElementById('devotional-release-library');
+  if(library){
+    library.replaceChildren();
+    days.forEach((d,i)=>{
+      const open=i<released;
+      const card=document.createElement('article');card.className='card';card.style.padding='22px';
+      const meta=document.createElement('div');meta.className='meta';
+      const date=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'}).format(new Date(Date.UTC(2027,0,1+i)));
+      meta.textContent='DAY '+(i+1)+' · '+(open?'AVAILABLE':'LOCKED UNTIL '+date.toUpperCase()+' · 7 AM ET');
+      const title=document.createElement('h3');title.textContent=open?d.t:'Day '+(i+1)+' — Coming Soon';
+      const p=document.createElement('p');p.textContent=open?d.desc:'This devotional will be revealed on '+date+' at 7:00 AM Eastern.';
+      card.append(meta,title,p);
+      if(open){const link=document.createElement('a');link.href='devotional-'+(i+1)+'.html';link.className='text-link';link.textContent='Read devotional →';card.append(link)}
+      else{const lock=document.createElement('p');lock.className='small';lock.textContent='🔒 Not yet available';card.append(lock)}
+      library.append(card);
+    });
+  }
 })();
