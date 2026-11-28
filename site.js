@@ -37,7 +37,7 @@ function getSurrenderFeaturedDay(){
   const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
   const p=Object.fromEntries(fmt.formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
   const day=Math.floor((Date.UTC(+p.year,+p.month-1,+p.day)-Date.UTC(2027,0,1))/86400000)-(Number(p.hour)<7?1:0);
-  return Math.max(0,Math.min(3,day));
+  return day; // no repeat of Day 4's worship video on later unpublished days
 }
 /* SURRENDER worship video: official YouTube embed; browsers generally mute autoplay. */
 document.querySelectorAll('[data-worship-player]').forEach((panel)=>{
@@ -53,6 +53,13 @@ document.querySelectorAll('[data-worship-player]').forEach((panel)=>{
   const selected=panel.dataset.worshipIndex;
   const dayIndex=selected!==undefined ? Math.max(0,Math.min(songs.length-1,Number(selected))) : getSurrenderFeaturedDay();
   const song=songs[dayIndex];
+  if(!song){
+    // An unpublished day must not accidentally reuse the last published song.
+    const section=panel.closest('.worship-section');
+    if(section)section.hidden=true;
+    else panel.hidden=true;
+    return;
+  }
   const set=(selector,value)=>{const el=panel.querySelector(selector);if(el)el.textContent=value;};
   set('[data-worship-theme]','Featured worship for your devotional');
   set('[data-worship-title]',song.name);
