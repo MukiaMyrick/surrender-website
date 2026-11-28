@@ -1,3 +1,19 @@
+
+// Keep the newsletter reachable throughout existing SURRENDER pages, including older devotional pages.
+document.querySelectorAll('nav.links').forEach(nav=>{
+  if(nav.querySelector('a[href^="newsletter.html"]'))return;
+  const link=document.createElement('a');link.href='newsletter.html';link.textContent='Newsletter';
+  const devotionals=[...nav.querySelectorAll('a')].find(a=>a.getAttribute('href')?.startsWith('devotionals.html'));
+  if(devotionals)devotionals.insertAdjacentElement('afterend',link);else nav.append(link);
+});
+document.querySelectorAll('.footer-grid').forEach(footer=>{
+  const explore=[...footer.querySelectorAll('h3')].find(h=>h.textContent.trim()==='Explore')?.parentElement;
+  if(explore && !explore.querySelector('a[href="newsletter.html"]')){
+    const a=document.createElement('a');a.href='newsletter.html';a.textContent='Newsletter';
+    const devotional=[...explore.querySelectorAll('a')].find(x=>x.getAttribute('href')?.startsWith('devotionals.html'));
+    if(devotional)devotional.insertAdjacentElement('afterend',a);else explore.append(a);
+  }
+});
 document.querySelector('.menu-btn')?.addEventListener('click',()=>{const m=document.querySelector('.links');m.classList.toggle('open');document.querySelector('.menu-btn').setAttribute('aria-expanded',m.classList.contains('open'))});
 const path=window.location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.links a').forEach(a=>{const target=new URL(a.getAttribute('href'),location.href).pathname.split('/').pop();if(target===path||(path.startsWith('devotional-')&&target==='devotionals.html'))a.classList.add('active');if(a.textContent.trim().toLowerCase()==='courses')a.remove()});
 document.querySelectorAll('[data-journal]').forEach(el=>{const k='surrender-journal-'+el.dataset.journal;el.value=localStorage.getItem(k)||'';el.addEventListener('input',()=>localStorage.setItem(k,el.value))});
