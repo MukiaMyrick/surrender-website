@@ -150,7 +150,7 @@ document.querySelectorAll('[data-worship-player]').forEach((panel)=>{
       const meta=document.createElement('div');meta.className='meta';
       const date=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'}).format(new Date(Date.UTC(2027,0,1+i)));
       meta.textContent='DAY '+(i+1)+' · '+(open?'AVAILABLE':(d.approved?'LOCKED UNTIL '+date.toUpperCase()+' · 7 AM ET':'COMING SOON · PLANNED '+date.toUpperCase()));
-      const title=document.createElement('h3');title.textContent=open?d.t:'Day '+(i+1)+' — Coming Soon';
+      const title=document.createElement('h3');title.textContent='Day '+(i+1)+' — '+d.t+(open?'':' · Coming Soon');
       const p=document.createElement('p');p.textContent=open?d.desc:(d.approved?'Scheduled for '+date+' at 7:00 AM Eastern.':'Original devotional content is being prepared. Planned date: '+date+' at 7:00 AM Eastern.');
       card.append(meta,title,p);
       if(open){const link=document.createElement('a');link.href='devotional-'+(i+1)+'.html';link.className='text-link';link.textContent='Read devotional →';card.append(link)}
