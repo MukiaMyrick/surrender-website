@@ -32,3 +32,45 @@
 .worship-placeholder span{font-size:4rem}
 .worship-play{margin:10px 0 4px}
 @media(max-width:790px){.worship-card{grid-template-columns:1fr;padding:20px;gap:20px}.worship-video{order:-1}}
+
+
+/* SURRENDER Academy standalone landing page */
+.academy-hero{background:radial-gradient(ellipse at 82% 25%,#98734566,transparent 45%),linear-gradient(130deg,#2b190f,#432516 60%,#62402d);color:#fff8ef;padding:98px 0 104px;text-align:center}
+.academy-hero-inner{max-width:900px}
+.academy-hero .eyebrow{color:#e0b97b}
+.academy-hero h1{font-size:clamp(3.8rem,7vw,6.8rem);margin:20px 0}
+.academy-hero h1 em{font-weight:400;color:#e2bf89}
+.academy-hero p{max-width:690px;margin:0 auto 26px;font-size:1.07rem;color:#f1e5d8}
+.academy-hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.academy-hero .academy-fine{font-size:.83rem;margin-top:24px;color:#e3cbaa}
+.academy-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.academy-values>div{border:1px solid #e2d3c0;background:#fffaf3;border-radius:16px;padding:30px}
+.academy-values span{font-size:.86rem;color:#b68a45;font-weight:700;letter-spacing:.15em}
+.academy-values h3{margin-top:12px}
+.academy-feature{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.academy-lead{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.24;color:#69482e}
+.academy-facts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
+.academy-facts span{background:#fff8ed;border:1px solid #e4ceb0;border-radius:99px;padding:7px 12px;font-size:.84rem;color:#63412c}
+.academy-poster{min-height:410px;background:linear-gradient(160deg,#ead4b7,#c19b6f 64%,#785037);border-radius:17px;padding:43px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:13px 13px 0 #e6d6c3;color:#432516}
+.academy-poster .eyebrow{color:#634229}
+.academy-poster-cross{font-size:3.5rem;color:#fff7e9}
+.academy-poster-title{font-family:'Cormorant Garamond',Georgia,serif;line-height:.88;font-size:clamp(3.4rem,5vw,5.3rem)}
+.academy-poster p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:2rem;margin:16px 0}
+.academy-poster small{letter-spacing:.05em}
+.academy-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.academy-module{display:flex;gap:24px;padding:30px;background:#fffaf3;border:1px solid #e1ccb2;border-radius:18px}
+.academy-module .academy-number{font-family:'Cormorant Garamond',Georgia,serif;font-size:3.8rem;line-height:1;color:#b68a45}
+.academy-module h3{font-size:2.15rem;margin:9px 0}
+.academy-module details{margin-top:15px;border-top:1px solid #e6d2ba;padding-top:13px}
+.academy-module summary{cursor:pointer;font-weight:700;color:#5c3e26}
+.academy-module ol{padding-left:21px;margin-bottom:0}
+.academy-module li{margin:7px 0}
+.academy-sample{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:start}
+.academy-sample ol{padding-left:22px}
+.academy-sample li{margin-bottom:8px}
+.academy-preview-card{padding:31px;border:1px solid #dfc8a9;border-radius:17px;background:#fffaf3;position:sticky;top:110px}
+.academy-preview-card .clean li{margin:9px 0}
+.academy-final{text-align:center;max-width:790px}
+.academy-final p{max-width:590px;margin:0 auto 28px}
+@media(max-width:850px){.academy-feature,.academy-sample{grid-template-columns:1fr;gap:28px}.academy-modules{grid-template-columns:1fr}.academy-poster{min-height:320px}.academy-preview-card{position:static}}
+@media(max-width:600px){.academy-hero{padding:62px 0 70px}.academy-values{grid-template-columns:1fr}.academy-module{padding:22px;gap:14px}.academy-module .academy-number{font-size:2.8rem}.academy-hero-actions .btn{width:100%}}
