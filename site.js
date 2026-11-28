@@ -41,11 +41,14 @@ function getSurrenderFeaturedDay(){
 }
 /* SURRENDER worship video: official YouTube embed; browsers generally mute autoplay. */
 document.querySelectorAll('[data-worship-player]').forEach((panel)=>{
+  // First four daily assignments follow the worship list in the uploaded
+  // SURRENDER: 21 Days of Surrender & Transformation devotional journal.
+  // Exact YouTube links are published artist lyric/music videos.
   const songs=[
-    {id:'QS04WbSnxok',name:'Trust In God',artist:'Elevation Worship',reason:'Day 1 — Trust God with your whole heart.'},
-    {id:'DfY2y6AeDn0',name:'Another Surrender',artist:'Woman Evolve Worship & Naomi Raine',reason:'Day 2 — Release what you cannot control and surrender your worries to God.'},
-    {id:'i14yf9bk9cg',name:'All Authority (Live)',artist:'Woman Evolve Worship & Tasha Cobbs Leonard',reason:'Day 3 — Walk in the new identity and strength you have in Christ.'},
-    {id:'q5m09rqOoxE',name:'Promises',artist:'Maverick City Music feat. Joe L Barnes & Naomi Raine',reason:'Day 4 — Walk in purpose with confidence in God’s faithfulness.'}
+    {id:'9UHVqjSJ13g',name:'Know You',artist:'Koryn Hawthorne feat. Steffany Gretzinger',reason:'Day 1 — Worship from your devotional journal: Know You.'},
+    {id:'9E_OO5HpGPk',name:'Slow Me Down',artist:'Charles Weems',reason:'Day 2 — Worship from your devotional journal: Slow Down (official song title: Slow Me Down).'},
+    {id:'DfY2y6AeDn0',name:'Another Surrender',artist:'Naomi Raine / Woman Evolve Worship',reason:'Day 3 — Worship from your devotional journal: Another Surrender.'},
+    {id:'ulFGXnASE4Q',name:'Fear Is Not My Future',artist:'Maverick City Music & Kirk Franklin',reason:'Day 4 — Worship from your devotional journal: Fear Is Not My Future.'}
   ];
   const selected=panel.dataset.worshipIndex;
   const dayIndex=selected!==undefined ? Math.max(0,Math.min(songs.length-1,Number(selected))) : getSurrenderFeaturedDay();
