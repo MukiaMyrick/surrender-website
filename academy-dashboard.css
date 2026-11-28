@@ -15,3 +15,6 @@
 
 /* Full Scripture passages with verse numbers */
 .dash-scripture-reference{font-weight:700;color:#654524;margin:5px 0 13px}.dash-scripture-verse{margin:0 0 10px!important;line-height:1.85}.dash-scripture-verse:last-child{margin-bottom:0!important}
+
+/* Keep assessment locked until all seven lessons are marked complete */
+#module1-assessment-link[hidden],#dash-assessment-cta-link[hidden],#dash-assessment-cta[hidden]{display:none!important}
